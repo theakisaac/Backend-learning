@@ -8,6 +8,22 @@ const server = http.createServer((req, res) => {
         req.url === "/" ? "index.html" : req.url
     )
 
+    if (req.url === "/booking" && req.method === "POST") {
+        let body = "";
+
+        req.on("data", (chunk) => {
+            body += chunk;
+        });
+
+        req.on("end", () => {
+            const bookingData = JSON.parse(body)
+            console.log(bookingData)
+
+            res.end("Booking successfully saved")
+        });
+return;
+    }
+
     fs.readFile(filePath, (error, content) => {
         if (error) {
             res.writeHead(404, {

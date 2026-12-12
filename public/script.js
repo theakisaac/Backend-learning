@@ -1,13 +1,21 @@
 const bookingForm = document.getElementById("bookingForm");
 
-bookingForm.addEventListener("submit", (event) => {
+bookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const formData = new FormData(bookingForm);
+    const bookingData = Object.fromEntries(new FormData(bookingForm));
 
-    const bookingData = Object.fromEntries(formData.entries());
+    const response = await fetch("/booking", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bookingData)
+    }); 
 
-    console.log(bookingData);
 
+    const result = await response.text();
+
+    document.getElementById("response").textContent = result;
 
 });
