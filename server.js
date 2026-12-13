@@ -1,6 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
+const bookingsFile = path.join(__dirname, "booking.txt");
+
 
 const server = http.createServer((req, res) => {
 
@@ -8,7 +10,7 @@ const server = http.createServer((req, res) => {
         req.url === "/" ? "index.html" : req.url
     )
 
-    if (req.url === "/booking" && req.method === "POST") {
+    if (req.url === "/bookings" && req.method === "POST") {
         let body = "";
 
         req.on("data", (chunk) => {
@@ -16,10 +18,20 @@ const server = http.createServer((req, res) => {
         });
 
         req.on("end", () => {
-            const bookingData = JSON.parse(body)
-            console.log(bookingData)
+            const bookingData = JSON.parse(body);
 
-            res.end("Booking successfully saved")
+            const bookingText = JSON.stringify(bookingData, null, 2)
+           
+            fs.appendFile(bookingsFile, bookingText + "\n", (error) => {
+
+                if (error) {
+                    console.log(error)
+                    return res.end("Unable to save booking")
+                }
+                res.end("Booking successfully saved")
+           });
+
+            
         });
 return;
     }
@@ -27,7 +39,7 @@ return;
     fs.readFile(filePath, (error, content) => {
         if (error) {
             res.writeHead(404, {
-                "Content-Types": "text/plain"
+                "Content-Type": "text/plain"
             })
             return res.end("Page not found");
         }
@@ -41,7 +53,7 @@ return;
         }
 
         res.writeHead(200, {
-            "Content-Types": contentTypes[extension]
+            "Content-Type": contentTypes[extension]
 
             
         })

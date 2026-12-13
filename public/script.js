@@ -5,7 +5,7 @@ bookingForm.addEventListener("submit", async (event) => {
 
     const bookingData = Object.fromEntries(new FormData(bookingForm));
 
-    const response = await fetch("/booking", {
+    const response = await fetch("/bookings", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
