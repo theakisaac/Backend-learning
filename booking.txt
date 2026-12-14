@@ -1,4 +1,78 @@
-officialakisaac2018@gmail.com
-officialakisaac2018@gmail.com
-officialakisaac2018@gmail.com
-officialakisaac2018@gmail.comofficialakisaac2018@gmail.com
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": "What's the update about the Zanzibar trip?"
+}
+{
+  "name": "Isaac",
+  "email": "isaac.akerele@beladioservices.com",
+  "phoneNo": "08101833248",
+  "message": "Hi, I'm new here"
+}
+{
+  "name": "Isaac",
+  "email": "isaac.akerele@beladioservices.com",
+  "phoneNo": "08101833248",
+  "message": "Hi, I'm new here"
+}
+{
+  "name": "Isaac",
+  "email": "isaac.akerele@beladioservices.com",
+  "phoneNo": "08101833248",
+  "message": "Hi, I'm new here"
+}
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": "hiiiiii"
+}
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": ""
+}
+{
+  "name": "",
+  "email": "",
+  "phoneNo": "",
+  "message": ""
+}
+{
+  "name": "",
+  "email": "",
+  "phoneNo": "",
+  "message": ""
+}
+{
+  "name": "",
+  "email": "",
+  "phoneNo": "",
+  "message": ""
+}
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": "Isaaaaaaaaaaaaaac"
+}
+{
+  "name": "            Boluwade Adekunle",
+  "email": "kunle@gmail.com",
+  "phoneNo": "   0907636354637",
+  "message": "    Hi, Kunle here"
+}
+{
+  "name": "Boluwade Adekunle",
+  "email": "kunle@gmail.com",
+  "phoneNo": "0907636354637",
+  "message": "Hi, Kunle here"
+}
+{
+  "name": "Boluwade Adekunle",
+  "email": "kunle@gmail.com",
+  "phoneNo": "0907636354637",
+  "message": "Hi, Kunle here"
+}

@@ -18,4 +18,10 @@ bookingForm.addEventListener("submit", async (event) => {
 
     document.getElementById("response").textContent = result;
 
+    // Clear form only after successful booking
+if (response.ok) {
+    bookingForm.reset();
+}
+
 });
+
