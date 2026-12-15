@@ -135,16 +135,7 @@ if (!emailPattern.test(bookingData.email)) {
     return res.end("Please provide a valid email!");
 }
 
-// Validate Phone Number
-const phonePattern = /^\+?[0-9]{7,15}$/;
 
-if (!phonePattern.test(bookingData.phoneNo)) {
-    res.writeHead(400, {
-        "Content-Type": "text/plain"
-    });
-
-    return res.end("Please provide a valid phone number!");
-}
 
 
             // Convert booking information to JSON text
