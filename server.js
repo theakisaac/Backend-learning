@@ -23,6 +23,22 @@ const server = http.createServer((req, res) => {
         let tooLarge = false;
 
 
+        // Listen for request errors
+        req.on("error", (error) => {
+            console.log("Request error:", error.message);
+        });
+
+
+        // Detect incomplete requests
+        req.on("close", () => {
+
+            if (!req.complete) {
+                console.log("Request was interrupted!");
+            }
+
+        });
+
+
         // Collect incoming data and check its size
         req.on("data", (chunk) => {
 
@@ -247,6 +263,18 @@ const server = http.createServer((req, res) => {
         });
 
         return;
+    }
+
+
+    // Handle unsupported methods for bookings
+    if (req.url === "/bookings") {
+
+        res.writeHead(405, {
+            "Content-Type": "text/plain",
+            "Allow": "POST"
+        });
+
+        return res.end("Method not allowed");
     }
 
 
