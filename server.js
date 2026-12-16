@@ -1,5 +1,4 @@
 
-
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
@@ -20,21 +19,49 @@ const server = http.createServer((req, res) => {
     if (req.url === "/bookings" && req.method === "POST") {
 
         let body = "";
+        let bodySize = 0;
+        let tooLarge = false;
 
+
+        // Collect incoming data and check its size
         req.on("data", (chunk) => {
+
+            if (tooLarge) return;
+
+            bodySize += chunk.length;
+
+            // Limit request body to 10KB
+            if (bodySize > 10 * 1024) {
+
+                tooLarge = true;
+
+                res.writeHead(413, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Request body is too large!");
+            }
+
             body += chunk;
+
         });
 
 
+        // Process incoming data
         req.on("end", () => {
+
+            if (tooLarge) return;
 
             let bookingData;
 
+
             // Parse incoming JSON
             try {
+
                 bookingData = JSON.parse(body);
 
             } catch (error) {
+
                 console.log(error.message);
 
                 res.writeHead(400, {
@@ -45,16 +72,40 @@ const server = http.createServer((req, res) => {
             }
 
 
-            // Check the data type as an object
+            // Check that bookingData is a valid object
             if (
-                bookingData === "null" ||
+                bookingData === null ||
                 typeof bookingData !== "object" ||
                 Array.isArray(bookingData)
             ) {
+
                 res.writeHead(400, {
                     "Content-Type": "text/plain"
-                })
-                res.end("Invalid Booking information")
+                });
+
+                return res.end("Invalid booking information");
+            }
+
+
+            // Check allowed fields
+            const allowedFields = [
+                "name",
+                "email",
+                "phoneNo",
+                "message"
+            ];
+
+            const hasInvalidField = Object.keys(bookingData).some(
+                (field) => !allowedFields.includes(field)
+            );
+
+            if (hasInvalidField) {
+
+                res.writeHead(400, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Unexpected field submitted!");
             }
 
 
@@ -65,41 +116,13 @@ const server = http.createServer((req, res) => {
                 typeof bookingData.phoneNo !== "string" ||
                 typeof bookingData.message !== "string"
             ) {
+
                 res.writeHead(400, {
                     "Content-Type": "text/plain"
                 });
 
-                return res.end("Invalid Booking!");
+                return res.end("Invalid booking!");
             }
-
-
-            // Check the length of the form input
-
-            if (
-                bookingData.name.length > 30
-            ) {
-                res.end("Name is too long")
-            }
-
-            if (
-                bookingData.email.length > 50
-            ) {
-                res.end("Email Address is way too long")
-            }
-
-            if (
-                bookingData.phoneNo.length > 14
-            ) {
-                res.end("Phone Number is long")
-            }
-
-            if (
-                bookingData.message.length > 150
-            ) {
-                res.end("Message should not be more than 150 words")
-            }
-
-
 
 
             // Remove unnecessary spaces
@@ -116,6 +139,7 @@ const server = http.createServer((req, res) => {
                 !bookingData.phoneNo ||
                 !bookingData.message
             ) {
+
                 res.writeHead(400, {
                     "Content-Type": "text/plain"
                 });
@@ -124,18 +148,68 @@ const server = http.createServer((req, res) => {
             }
 
 
+            // Check input lengths
+            if (bookingData.name.length > 30) {
+
+                res.writeHead(400, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Name is too long!");
+            }
+
+            if (bookingData.email.length > 50) {
+
+                res.writeHead(400, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Email address is too long!");
+            }
+
+            if (bookingData.phoneNo.length > 14) {
+
+                res.writeHead(400, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Phone number is too long!");
+            }
+
+            if (bookingData.message.length > 150) {
+
+                res.writeHead(400, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Message must not exceed 150 characters!");
+            }
+
+
             // Validate email
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-if (!emailPattern.test(bookingData.email)) {
-    res.writeHead(400, {
-        "Content-Type": "text/plain"
-    });
+            if (!emailPattern.test(bookingData.email)) {
 
-    return res.end("Please provide a valid email!");
-}
+                res.writeHead(400, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Please provide a valid email!");
+            }
 
 
+            // Validate phone number
+            const phonePattern = /^\+?[0-9]{7,15}$/;
+
+            if (!phonePattern.test(bookingData.phoneNo)) {
+
+                res.writeHead(400, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Please provide a valid phone number!");
+            }
 
 
             // Convert booking information to JSON text
@@ -143,27 +217,32 @@ if (!emailPattern.test(bookingData.email)) {
 
 
             // Save booking information
-            fs.appendFile(bookingsFile, bookingText + "\n", (error) => {
+            fs.appendFile(
+                bookingsFile,
+                bookingText + "\n",
+                (error) => {
 
-                if (error) {
-                    console.log(error);
+                    if (error) {
 
-                    res.writeHead(500, {
+                        console.log(error);
+
+                        res.writeHead(500, {
+                            "Content-Type": "text/plain"
+                        });
+
+                        return res.end("Unable to save booking");
+                    }
+
+
+                    // Successful booking
+                    res.writeHead(201, {
                         "Content-Type": "text/plain"
                     });
 
-                    return res.end("Unable to save booking");
+                    res.end("Booking successfully saved");
+
                 }
-
-
-                // Successful booking
-                res.writeHead(201, {
-                    "Content-Type": "text/plain"
-                });
-
-                res.end("Booking successfully saved");
-
-            });
+            );
 
         });
 
@@ -175,6 +254,7 @@ if (!emailPattern.test(bookingData.email)) {
     fs.readFile(filePath, (error, content) => {
 
         if (error) {
+
             res.writeHead(404, {
                 "Content-Type": "text/plain"
             });
