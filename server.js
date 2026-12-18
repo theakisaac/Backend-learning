@@ -68,6 +68,9 @@ const server = http.createServer((req, res) => {
 
             if (tooLarge) return;
 
+
+
+            
             let bookingData;
 
 
@@ -141,11 +144,11 @@ const server = http.createServer((req, res) => {
             }
 
 
-            // Remove unnecessary spaces
-            bookingData.name = bookingData.name.trim();
-            bookingData.email = bookingData.email.trim();
-            bookingData.phoneNo = bookingData.phoneNo.trim();
-            bookingData.message = bookingData.message.trim();
+            // // Remove unnecessary spaces
+            // bookingData.name = bookingData.name.trim();
+            // bookingData.email = bookingData.email.trim();
+            // bookingData.phoneNo = bookingData.phoneNo.trim();
+            // bookingData.message = bookingData.message.trim();
 
 
             // Check required fields
@@ -183,7 +186,7 @@ const server = http.createServer((req, res) => {
                 return res.end("Email address is too long!");
             }
 
-            if (bookingData.phoneNo.length > 14) {
+            if (bookingData.phoneNo.length > 15) {
 
                 res.writeHead(400, {
                     "Content-Type": "text/plain"
