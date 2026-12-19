@@ -144,11 +144,11 @@ const server = http.createServer((req, res) => {
             }
 
 
-            // // Remove unnecessary spaces
-            // bookingData.name = bookingData.name.trim();
-            // bookingData.email = bookingData.email.trim();
-            // bookingData.phoneNo = bookingData.phoneNo.trim();
-            // bookingData.message = bookingData.message.trim();
+            // Remove unnecessary spaces
+            bookingData.name = bookingData.name.trim();
+            bookingData.email = bookingData.email.trim();
+            bookingData.phoneNo = bookingData.phoneNo.trim();
+            bookingData.message = bookingData.message.trim();
 
 
             // Check required fields
