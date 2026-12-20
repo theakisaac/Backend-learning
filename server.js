@@ -316,6 +316,27 @@ const server = http.createServer((req, res) => {
 });
 
 
+if (req.url === "/booking" && req.method === "GET") {
+
+}
+
+fs.appendFile(bookingsFile, "utf8", (error, data) => {
+    if (error.code === "ENOENT") {
+        writeHead(200, {
+            "Content-Types": "application/json" 
+        })
+        return res.end([])
+    }
+
+    
+        writeHead(500, {
+        "Content-Types": "text/plain"
+    })
+    return res.end("Unable to retrieve bookings")
+    
+})
+
+
 server.listen(2000, () => {
     console.log("Now running...");
 });
