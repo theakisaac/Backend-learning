@@ -316,25 +316,87 @@ const server = http.createServer((req, res) => {
 });
 
 
-if (req.url === "/booking" && req.method === "GET") {
+//Retrieve saved bookings
 
+if (req.url === "/booking" && req.method === "POST") {
+    fs.readFile(bookingsFile, "utf8", (error, data) => {
+
+        if(error) {
+            if(error.code === "ENOENT") {
+                res.writeHead(200, {
+                    "Content-Type": "application/json"
+                })
+                return res.end([])
+            }
+            res.writeHead(500, {
+                "Content-Types": "text/plain"
+            })
+            return res.end("Unable to save booking.")
+        }
+
+        //Convert file into booking objects
+            let bookings;
+            try {
+
+                bookings = data.trim() ? data.trim().data.split("\n").map((line) => JSON.parse(line)) : [];
+
+        } catch (error) {
+            res.writeHead(500, {
+                "Content-Type": "text/plain"
+            })
+            return res.end("Unable to process bookings!")
+        }
+
+        //Send Bookings to the browser
+
+        res.writeHead(200, {
+            "Content-Type": "application.json"
+        });
+
+         res.end(JSON.stringify(bookings));
+    });
+
+    return;
 }
 
-fs.appendFile(bookingsFile, "utf8", (error, data) => {
-    if (error.code === "ENOENT") {
-        writeHead(200, {
-            "Content-Types": "application/json" 
-        })
-        return res.end([])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// //Retrieve saved bookings
+
+// if (req.url === "/booking" && req.method === "GET") {
+
+// }
+
+// fs.appendFile(bookingsFile, "utf8", (error, data) => {
+//     if (error.code === "ENOENT") {
+//         writeHead(200, {
+//             "Content-Type": "application/json" 
+//         })
+//         return res.end([])
+//     }
 
     
-        writeHead(500, {
-        "Content-Types": "text/plain"
-    })
-    return res.end("Unable to retrieve bookings")
+//         writeHead(500, {
+//         "Content-Type": "text/plain"
+//     })
+//     return res.end("Unable to retrieve bookings")
     
-})
+// })
+
+// const bookings = data.trim() ? data.trim().split("\n").map((line) => JSON.parse(line)) : [];
 
 
 server.listen(2000, () => {
