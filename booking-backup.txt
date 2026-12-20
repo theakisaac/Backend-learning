@@ -1,0 +1,92 @@
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": "What's the update about the Zanzibar trip?"
+}
+{
+  "name": "Isaac",
+  "email": "isaac.akerele@beladioservices.com",
+  "phoneNo": "08101833248",
+  "message": "Hi, I'm new here"
+}
+{
+  "name": "Isaac",
+  "email": "isaac.akerele@beladioservices.com",
+  "phoneNo": "08101833248",
+  "message": "Hi, I'm new here"
+}
+{
+  "name": "Isaac",
+  "email": "isaac.akerele@beladioservices.com",
+  "phoneNo": "08101833248",
+  "message": "Hi, I'm new here"
+}
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": "hiiiiii"
+}
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": ""
+}
+{
+  "name": "",
+  "email": "",
+  "phoneNo": "",
+  "message": ""
+}
+{
+  "name": "",
+  "email": "",
+  "phoneNo": "",
+  "message": ""
+}
+{
+  "name": "",
+  "email": "",
+  "phoneNo": "",
+  "message": ""
+}
+{
+  "name": "Isaac Akerele",
+  "email": "officialakisaac2018@gmail.com",
+  "phoneNo": "09064525786",
+  "message": "Isaaaaaaaaaaaaaac"
+}
+{
+  "name": "            Boluwade Adekunle",
+  "email": "kunle@gmail.com",
+  "phoneNo": "   0907636354637",
+  "message": "    Hi, Kunle here"
+}
+{
+  "name": "Boluwade Adekunle",
+  "email": "kunle@gmail.com",
+  "phoneNo": "0907636354637",
+  "message": "Hi, Kunle here"
+}
+{
+  "name": "Boluwade Adekunle",
+  "email": "kunle@gmail.com",
+  "phoneNo": "0907636354637",
+  "message": "Hi, Kunle here"
+}
+{"name":"Adekunleeeeeeee","email":"kunle@gmail.com","phoneNo":"08102938472","message":"Love to travel"}
+{"name":"Achiwa","email":"a@gmail.com","phoneNo":"0908374833","message":"Let's travel"}
+{"name":"Manda","email":"manda@gmail.com","phoneNo":"78403995","message":"Let's gooooooooo"}
+{"name":"Lateef","email":"la@gmail.com","phoneNo":"0810202949303","message":"Hmmmmmmmmmmmmmmmmmmmmm","id":1797767318124}
+{"name":"Samuel","email":"sam@gmail.com","phoneNo":"0818299490302","message":"goooooooooooooooo","id":1797767443070}
+{"name":"Emmanuelllllll","email":"em@gmail.com","phoneNo":"5059509404300","message":"jddddddddddd","id":1797768497913}
+{
+  "name": "Adekunleweeeeeeeeewwwwwww",
+  "email": "isaac.akerele@beladioservices.com",
+  "phoneNo": "444444444444",
+  "message": "rrrrrrrrrrrr",
+  "id": 1797768708162
+}
+{"name":"Oooosha","email":"o@gmail.com","phoneNo":"399999999999","message":"Helllllloooooooooo","id":1797789271906}

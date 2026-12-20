@@ -15,7 +15,10 @@ const server = http.createServer((req, res) => {
     );
 
 
-    // Receive booking information
+    // ==================================
+    // 1. CREATE A BOOKING (POST)
+    // ==================================
+
     if (req.url === "/bookings" && req.method === "POST") {
 
         let body = "";
@@ -68,9 +71,6 @@ const server = http.createServer((req, res) => {
 
             if (tooLarge) return;
 
-
-
-            
             let bookingData;
 
 
@@ -228,10 +228,10 @@ const server = http.createServer((req, res) => {
                 });
 
                 return res.end("Please provide a valid phone number!");
-           
             }
 
-             // Generate booking ID
+
+            // Generate booking ID
             bookingData.id = Date.now();
 
 
@@ -273,8 +273,174 @@ const server = http.createServer((req, res) => {
     }
 
 
-    // Handle unsupported methods for bookings
-    if (req.url === "/bookings") {
+    // ==================================
+    // 2. RETRIEVE ALL BOOKINGS (GET)
+    // ==================================
+
+    if (req.url === "/bookings" && req.method === "GET") {
+
+        // Read bookings
+        fs.readFile(bookingsFile, "utf8", (error, data) => {
+
+            // Handle errors
+            if (error) {
+
+                if (error.code === "ENOENT") {
+
+                    res.writeHead(200, {
+                        "Content-Type": "application/json"
+                    });
+
+                    return res.end(JSON.stringify([]));
+                }
+
+                res.writeHead(500, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Unable to read bookings");
+            }
+
+
+            // Convert file into booking objects
+            let bookings;
+
+            try {
+
+                bookings = data.trim()
+                    ? data.trim().split("\n").map((line) => JSON.parse(line))
+                    : [];
+
+            } catch (error) {
+
+                console.log("Actual error:", error.message);
+
+                res.writeHead(500, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Unable to process bookings!");
+            }
+
+
+            // Send all bookings to the browser
+            res.writeHead(200, {
+                "Content-Type": "application/json"
+            });
+
+            res.end(JSON.stringify(bookings));
+
+        });
+
+        return;
+    }
+
+
+    // ==================================
+    // 3. RETRIEVE ONE BOOKING (GET)
+    // ==================================
+
+    if (req.url.startsWith("/bookings/") && req.method === "GET") {
+
+        // Extract booking ID from URL
+        const parts = req.url.split("/");
+        const bookingId = Number(parts[2]);
+
+        // Validate the URL and ID
+        if (
+            parts.length !== 3 ||
+            !parts[2] ||
+            !Number.isSafeInteger(bookingId) ||
+            bookingId <= 0
+        ) {
+
+            res.writeHead(400, {
+                "Content-Type": "text/plain"
+            });
+
+            return res.end("Invalid booking ID");
+        }
+
+
+        // Read saved bookings
+        fs.readFile(bookingsFile, "utf8", (error, data) => {
+
+            // Handle errors
+            if (error) {
+
+                if (error.code === "ENOENT") {
+
+                    res.writeHead(404, {
+                        "Content-Type": "text/plain"
+                    });
+
+                    return res.end("No bookings found");
+                }
+
+                res.writeHead(500, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Unable to read bookings");
+            }
+
+
+            // Convert file into booking objects
+            let bookings;
+
+            try {
+
+                bookings = data.trim()
+                    ? data.trim().split("\n").map((line) => JSON.parse(line))
+                    : [];
+
+            } catch (error) {
+
+                console.log("Actual error:", error.message);
+
+                res.writeHead(500, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Unable to process bookings!");
+            }
+
+
+            // Find booking with matching ID
+            const booking = bookings.find(
+                (item) => item.id === bookingId
+            );
+
+
+            // Check if booking exists
+            if (!booking) {
+
+                res.writeHead(404, {
+                    "Content-Type": "text/plain"
+                });
+
+                return res.end("Booking not found!");
+            }
+
+
+            // Send matching booking to browser
+            res.writeHead(200, {
+                "Content-Type": "application/json"
+            });
+
+            res.end(JSON.stringify(booking));
+
+        });
+
+        return;
+    }
+
+
+    // ==================================
+    // 4. HANDLE UNSUPPORTED METHODS
+    // ==================================
+
+    if (req.url === "/bookings" && req.method !== "GET" && req.method !== "POST") {
 
         res.writeHead(405, {
             "Content-Type": "text/plain",
@@ -285,72 +451,9 @@ const server = http.createServer((req, res) => {
     }
 
 
-
-
-
-
-//Retrieve one saved bookings using its ID
-
-if (req.url.startsWith("/bookings") && req.method === "GET") {
-
-    const parts = req.url.split("\n");
-    const bookingId = Number(parts[2]);
-
-    //Read bookings
-    fs.readFile(bookingsFile, "utf8", (error, data) => {
-
-
-        //Handle errors
-        if(error) {
-            if(error.code === "ENOENT") {
-                res.writeHead(404, {
-                    "Content-Type": "text/plain"
-                })
-                return res.end("Sorry, no booking found!");
-            }
-            res.writeHead(500, {
-                "Content-Type": "text/plain"
-            })
-            return res.end("Unable to save booking.")
-        }
-
-        //Convert file into booking objects
-            let bookings;
-            try {
-
-                bookings = data.trim() 
-                ? data.trim().split("\n").map((line) => JSON.parse(line)) : [];
-
-        } catch (error) {
-            res.writeHead(500, {
-                "Content-Type": "text/plain"
-            });
-            return res.end("Unable to process bookings!")
-        }
-
-        //Find boking with the matching ID
-        const booking = bookings.find((item) => item.id === bookingId)
-
-        //Check if the booking exists
-        if(!booking) {
-            res.writeHead(404, {
-                "Content-Type": "text/plain"
-            })
-        return res.end("Booking not found!")
-        }
-
-
-        //Send matching bookings to the browser
-        res.writeHead(200, {
-            "Content-Type": "application/json"
-        });
-
-         res.end(JSON.stringify(bookings));
-    });
-
-    return;
-}
-
+    // ==================================
+    // 5. SERVE WEBSITE FILES
+    // ==================================
 
     // Read and display website files
     fs.readFile(filePath, (error, content) => {
@@ -377,23 +480,16 @@ if (req.url.startsWith("/bookings") && req.method === "GET") {
 
         // Send website file
         res.writeHead(200, {
-            "Content-Type": contentTypes[extension]
+            "Content-Type": contentTypes[extension] || "application/octet-stream"
         });
 
         res.end(content);
 
     });
 
-
 });
 
-    
 
 server.listen(2000, () => {
     console.log("Now running...");
 });
-
-
-const parts =  req.url.split("\n");
-const bookingId = Number(parts[2]);
-const booking = bookings.find((item) => item.id === bookingId)
