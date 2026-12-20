@@ -1,4 +1,0 @@
-{"name":"Isaac Akerele","email":"ddd@gmail.com","phoneNo":"09064525786","message":"bbbbbbbb"}
-{"name":"Isaac Akerele","email":"isaac.akerele@beladioservices.com","phoneNo":"0900000000000000","message":"hhhhhhhhh"}
-{"name":"Isaac Akerele","email":"isaac.akerele@beladioservices.com","phoneNo":"0900000000000000","message":"hhhhhhhhh"}
-{"name":"Isaac Akerele","email":"officialakisaac2018@gmail.com","phoneNo":"09064525786","message":"jhxhhhhhhhh"}

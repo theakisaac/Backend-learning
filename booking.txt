@@ -76,3 +76,6 @@
   "phoneNo": "0907636354637",
   "message": "Hi, Kunle here"
 }
+{"name":"Adekunleeeeeeee","email":"kunle@gmail.com","phoneNo":"08102938472","message":"Love to travel"}
+{"name":"Achiwa","email":"a@gmail.com","phoneNo":"0908374833","message":"Let's travel"}
+{"name":"Manda","email":"manda@gmail.com","phoneNo":"78403995","message":"Let's gooooooooo"}
