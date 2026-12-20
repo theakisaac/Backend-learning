@@ -278,11 +278,61 @@ const server = http.createServer((req, res) => {
 
         res.writeHead(405, {
             "Content-Type": "text/plain",
-            "Allow": "POST"
+            "Allow": "GET, POST"
         });
 
         return res.end("Method not allowed");
     }
+
+
+
+
+
+
+//Retrieve saved bookings
+
+if (req.url === "/bookings" && req.method === "GET") {
+    fs.readFile(bookingsFile, "utf8", (error, data) => {
+
+
+        //Handle errors
+        if(error) {
+            if(error.code === "ENOENT") {
+                res.writeHead(200, {
+                    "Content-Type": "application/json"
+                })
+                return res.end(JSON.stringify([]));
+            }
+            res.writeHead(500, {
+                "Content-Type": "text/plain"
+            })
+            return res.end("Unable to save booking.")
+        }
+
+        //Convert file into booking objects
+            let bookings;
+            try {
+
+                bookings = data.trim() 
+                ? data.trim().split("\n").map((line) => JSON.parse(line)) : [];
+
+        } catch (error) {
+            res.writeHead(500, {
+                "Content-Type": "text/plain"
+            });
+            return res.end("Unable to process bookings!")
+        }
+
+        //Send Bookings to the browser
+        res.writeHead(200, {
+            "Content-Type": "application/json"
+        });
+
+         res.end(JSON.stringify(bookings));
+    });
+
+    return;
+}
 
 
     // Read and display website files
@@ -317,63 +367,16 @@ const server = http.createServer((req, res) => {
 
     });
 
-    
-
-
-
-
-
-
-
-
-
-//Retrieve saved bookings
-
-if (req.url === "/bookings" && req.method === "GET") {
-    fs.readFile(bookingsFile, "utf8", (error, data) => {
-
-
-        //Handle errors
-        if(error) {
-            if(error.code === "ENOENT") {
-                res.writeHead(200, {
-                    "Content-Type": "application/json"
-                })
-                return res.end([])
-            }
-            res.writeHead(500, {
-                "Content-Type": "text/plain"
-            })
-            return res.end("Unable to save booking.")
-        }
-
-        //Convert file into booking objects
-            let bookings;
-            try {
-
-                bookings = data.trim() ? data.trim().data.split("\n").map((line) => JSON.parse(line)) : [];
-
-        } catch (error) {
-            res.writeHead(500, {
-                "Content-Type": "text/plain"
-            });
-            return res.end("Unable to process bookings!")
-        }
-
-        //Send Bookings to the browser
-
-        res.writeHead(200, {
-            "Content-Type": "application/json"
-        });
-
-         res.end(JSON.stringify(bookings));
-    });
-
-    return;
-}
 
 });
+
+    
 
 server.listen(2000, () => {
     console.log("Now running...");
 });
+
+
+const parts =  req.url.split("\n");
+const bookingId = Number(parts[2]);
+const booking = bookings.find((item) => item.id === bookingId)
