@@ -289,19 +289,24 @@ const server = http.createServer((req, res) => {
 
 
 
-//Retrieve saved bookings
+//Retrieve one saved bookings using its ID
 
-if (req.url === "/bookings" && req.method === "GET") {
+if (req.url.startsWith("/bookings") && req.method === "GET") {
+
+    const parts = req.url.split("\n");
+    const bookingId = Number(parts[2]);
+
+    //Read bookings
     fs.readFile(bookingsFile, "utf8", (error, data) => {
 
 
         //Handle errors
         if(error) {
             if(error.code === "ENOENT") {
-                res.writeHead(200, {
-                    "Content-Type": "application/json"
+                res.writeHead(404, {
+                    "Content-Type": "text/plain"
                 })
-                return res.end(JSON.stringify([]));
+                return res.end("Sorry, no booking found!");
             }
             res.writeHead(500, {
                 "Content-Type": "text/plain"
@@ -323,7 +328,19 @@ if (req.url === "/bookings" && req.method === "GET") {
             return res.end("Unable to process bookings!")
         }
 
-        //Send Bookings to the browser
+        //Find boking with the matching ID
+        const booking = bookings.find((item) => item.id === bookingId)
+
+        //Check if the booking exists
+        if(!booking) {
+            res.writeHead(404, {
+                "Content-Type": "text/plain"
+            })
+        return res.end("Booking not found!")
+        }
+
+
+        //Send matching bookings to the browser
         res.writeHead(200, {
             "Content-Type": "application/json"
         });
