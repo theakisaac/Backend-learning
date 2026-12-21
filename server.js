@@ -494,3 +494,7 @@ server.listen(2000, () => {
     console.log("Now running...");
 });
 
+
+const myURL = new URL(req.url, "https//localhost:2000");
+const destination = myURL.searchParams.get("destination");
+const price = myURL.searchParams.get("price")
