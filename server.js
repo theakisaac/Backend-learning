@@ -504,12 +504,14 @@ fetch("/bookings")
     console.log(error)
 });
 
-fetch("/booking", {
+fetch("/bookings", {
     method: "POST",
-    "Content-Type": "application/json"
-}, 
-body: {
-    name: "Isaac",
-    email: "akisaac@gmail.com",
-    message:"Hi, I love you!"
+    header: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        name: "Isaac",
+        email: "akisaac@gmail.com",
+        message: "Hi, let's travel..."
+    })
 })
