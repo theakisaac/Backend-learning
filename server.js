@@ -493,3 +493,10 @@ const server = http.createServer((req, res) => {
 server.listen(2000, () => {
     console.log("Now running...");
 });
+
+
+const myURL = new URL("/packages?destination=kenya",
+    "http://localhost:2000"
+)
+
+const destination = myURL.searchParams("destination")
