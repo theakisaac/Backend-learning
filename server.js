@@ -495,8 +495,11 @@ server.listen(2000, () => {
 });
 
 
-const myURL = new URL("/packages?destination=kenya",
-    "http://localhost:2000"
-)
-
-const destination = myURL.searchParams("destination")
+fetch("/bookings")
+.then((response) => response.json())
+.then((data) => {
+    console.log(data)
+})
+.catch((error) => {
+    console.log(error)
+});
