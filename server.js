@@ -503,3 +503,13 @@ fetch("/bookings")
 .catch((error) => {
     console.log(error)
 });
+
+fetch("/booking", {
+    method: "POST",
+    "Content-Type": "application/json"
+}, 
+body: {
+    name: "Isaac",
+    email: "akisaac@gmail.com",
+    message:"Hi, I love you!"
+})
