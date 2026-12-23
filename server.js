@@ -496,21 +496,31 @@ server.listen(2000, () => {
 });
 
 
-
-
 async function getBookings() {
-
     try {
-        const response = await fetch("/bookings");
+        const response = await fetch("/bookings")
         if(!response.ok) {
-            throw new Error("Booking failed!")
+            throw new Error("Request failed!")
         }
         const data = await response.json()
-        console.log(data);
+        console.log(data)
 
-    } catch(error) {
+
+    } catch (error) {
         console.log(error.message)
     }
 
 
 }
+
+
+async function getName() {
+    return "Isaac"
+}
+
+async function dispalyName() {
+    const name = await getName();
+    console.log(name)
+}
+
+dispalyName();
