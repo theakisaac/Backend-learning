@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
+const { json } = require("stream/consumers");
 
 const bookingsFile = path.join(__dirname, "booking.txt");
 
@@ -495,23 +496,21 @@ server.listen(2000, () => {
 });
 
 
-fetch("/bookings")
-.then((response) => response.json())
-.then((data) => {
-    console.log(data)
-})
-.catch((error) => {
-    console.log(error)
-});
 
-fetch("/bookings", {
-    method: "POST",
-    header: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-        name: "Isaac",
-        email: "akisaac@gmail.com",
-        message: "Hi, let's travel..."
-    })
-})
+
+async function getBookings() {
+
+    try {
+        const response = await fetch("/bookings");
+        if(!response.ok) {
+            throw new Error("Booking failed!")
+        }
+        const data = await response.json()
+        console.log(data);
+
+    } catch(error) {
+        console.log(error.message)
+    }
+
+
+}
