@@ -496,31 +496,24 @@ server.listen(2000, () => {
 });
 
 
-async function getBookings() {
-    try {
-        const response = await fetch("/bookings")
-        if(!response.ok) {
-            throw new Error("Request failed!")
-        }
-        const data = await response.json()
-        console.log(data)
+async function createBookings() {
 
+    try {
+const response = await fetch("/booking", {
+         method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bookingData)
+    });
+     if (!response.ok) {
+        throw new Error("Request failed!")
+    }
+    const data = await response.json()
+    console.log(data.message)
 
     } catch (error) {
-        console.log(error.message)
+        console.log("Booking failed", error.message)
     }
-
-
+    
 }
-
-
-async function getName() {
-    return "Isaac"
-}
-
-async function dispalyName() {
-    const name = await getName();
-    console.log(name)
-}
-
-dispalyName();
