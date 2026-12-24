@@ -496,35 +496,47 @@ server.listen(2000, () => {
 });
 
 
-const name = document.getElementById("name").value;
-const email = document.getElementById("email").value;
-const message = document.getElementById("message").value;
+   const bookingForm = document.getElementById("bookingForm");
 
+   bookingForm.addEventListener("submit", async (event) => {
 
-const bookingData = {
-name,
-    email,
-     message
-}
+    event.preventDefault();
 
-async function createBookings() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phoneNo = document.getElementById("phoneNo").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const bookingData = {
+        name,
+        email,
+        phoneNo,
+        message
+    }
 
     try {
-const response = await fetch("/booking", {
-         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(bookingData)
-    });
-     if (!response.ok) {
-        throw new Error("Request failed!")
-    }
-    const data = await response.json()
-    console.log(data.message)
+        const response = await fetch("/bookings", {
+             method: "POST",
+             headers: {
+                "Content-Type": "application/json"
+             },
+             body: JSON.stringify(bookingData)
+        }
+           
+        )
+
+
+        if (!response.ok) {
+            throw new Error("Request failed")
+        }
+        
+        const data = await response.json()
+        console.log(data.message);
+        
+        bookingForm.reset();
 
     } catch (error) {
-        console.log("Booking failed", error.message)
+        console.log(error.message)
     }
-    
-}
+
+   })
