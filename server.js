@@ -169,7 +169,7 @@ const server = http.createServer((req, res) => {
 
 
             // Check input lengths
-            if (bookingData.name.length > 30) {
+            if (bookingData.name.length > 50) {
 
                 res.writeHead(400, {
                     "Content-Type": "text/plain"
@@ -178,7 +178,7 @@ const server = http.createServer((req, res) => {
                 return res.end("Name is too long!");
             }
 
-            if (bookingData.email.length > 50) {
+            if (bookingData.email.length > 30) {
 
                 res.writeHead(400, {
                     "Content-Type": "text/plain"

@@ -1,4 +1,6 @@
 const bookingForm = document.getElementById("bookingForm");
+const formMessage = document.addEventListener("formMessage")
+
 
 bookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -10,7 +12,52 @@ bookingForm.addEventListener("submit", async (event) => {
 
             if (name === "" || email === "" || phoneNo === "" || message === "") {
                 formMessage.textContent = "Input must be filled"
-            }
+                            formMessage.className = "error";
+                            return;
+}
+
+        if (name.length > 50) {
+            formMessage.textContent = "Characters must not be more than 50"
+            formMessage.className = "error"
+            return
+        };
+
+        if (email.length > 30) {
+            formMessage.textContent = "Characters must not exceed 30"
+            formMessage.className = "error"
+return
+        };
+
+        if (phoneNo.length > 15) {
+            formMessage.textContent = "Characters must not be more than 15"
+            formMessage.className = "error"
+return
+        };
+
+        if (message.length > 150) {
+            formMessage.textContent = "Characters must not exceed 150"
+            formMessage.className = "error";
+            return;
+        };
+
+
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(email)){
+                        formMessage.textContent = "Please, provide a valid Email"
+            formMessage.className = "error";
+            return;
+                    }
+
+                const phoneNoPattern = /^\+?[0-9]{7,15}$/;
+                if (!phoneNoPattern.test(phoneNo)) {
+                    formMessage.textContent = "Please, provide a valid Phone Number."
+            formMessage.className = "error";
+            return;
+                }
+
+        formMessage.textContent = "";
+        formMessage.className = "";
+
 
             const bookingData = {
                 name,
@@ -20,9 +67,22 @@ bookingForm.addEventListener("submit", async (event) => {
             }
 
             try{
-                const response =
+                const response = await fetch("/booking", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(bookingData)
+                })
+                const data = await response.json();
+                formMessage.textContent = data.message;
+                formMessage.className = "success"
             }
-            catch() {
+            catch(error) {
+                formMessage.textContent = "error.message";
+                formMessage.className = "error";
 
             }
+bookingForm.reset();
+
 });
