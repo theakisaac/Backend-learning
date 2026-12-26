@@ -12,10 +12,9 @@ app.get("/", (req, res) => {
 
 app.post("/booking", (req, res) => {
     const bookingData = req.body;
-    console.log(bookingData)
-
-    res.json({
-        message: "Booking received successfully"
+    res.status(201).json({
+        message: "Booking created successfully",
+        booking: bookingData
     })
 })
 
@@ -27,33 +26,3 @@ app.listen(3000, () => {{
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-req.post("/bookings", (req, res) => {
-    const bookingData = req.body;
-    console.log(bookingData)
-
-    res.json({
-        message: "Booking is successfully received"
-})
-})
