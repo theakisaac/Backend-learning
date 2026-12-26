@@ -4,6 +4,8 @@ const formMessage = document.addEventListener("formMessage")
 
 bookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+     formMessage.textContent = "";
+        formMessage.className = "";
 
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
@@ -40,7 +42,6 @@ return
             return;
         };
 
-
                     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                     if (!emailPattern.test(email)){
                         formMessage.textContent = "Please, provide a valid Email"
@@ -55,10 +56,7 @@ return
             return;
                 }
 
-        formMessage.textContent = "";
-        formMessage.className = "";
-
-
+    
             const bookingData = {
                 name,
                 email,
@@ -67,22 +65,28 @@ return
             }
 
             try{
-                const response = await fetch("/booking", {
+                const response = await fetch("/bookings", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify(bookingData)
                 })
+
+                if (!response.ok) {
+                    throw new Error(data.message)
+                }
                 const data = await response.json();
                 formMessage.textContent = data.message;
                 formMessage.className = "success"
+
+                bookingForm.reset();
             }
             catch(error) {
-                formMessage.textContent = "error.message";
+                formMessage.textContent = error.message;
                 formMessage.className = "error";
 
             }
-bookingForm.reset();
 
 });
+

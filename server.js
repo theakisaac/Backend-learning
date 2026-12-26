@@ -5,7 +5,6 @@ const http = require("http");
 const { json } = require("stream/consumers");
 
 const bookingsFile = path.join(__dirname, "booking.txt");
-
 const server = http.createServer((req, res) => {
 
     // Locate website files
@@ -65,7 +64,6 @@ const server = http.createServer((req, res) => {
             body += chunk;
 
         });
-
 
         // Process incoming data
         req.on("end", () => {
@@ -496,117 +494,3 @@ server.listen(2000, () => {
 });
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//    const bookingForm = document.getElementById("bookingForm");
-
-//    bookingForm.addEventListener("submit", async (event) => {
-
-//     event.preventDefault();
-
-//     const name = document.getElementById("name").value.trim();
-//     const email = document.getElementById("email").value.trim();
-//     const phoneNo = document.getElementById("phoneNo").value.trim();
-//     const message = document.getElementById("message").value.trim();
-// // 1. Check required fields
-// if (!name || !email || !phoneNo || !message) {
-//     console.log("All fields are required");
-//     return;
-// }
-
-// // 2. Check maximum character lengths
-// if (name.length > 30) {
-//     console.log("Name must not exceed 30 characters");
-//     return;
-// }
-
-// if (email.length > 50) {
-//     console.log("Email must not exceed 50 characters");
-//     return;
-// }
-
-// if (phoneNo.length > 15) {
-//     console.log("Phone number must not exceed 15 characters");
-//     return;
-// }
-
-// if (message.length > 150) {
-//     console.log("Message must not exceed 150 characters");
-//     return;
-// }
-
-// // 3. Check email format
-// const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// if (!emailPattern.test(email)) {
-//     console.log("Please enter a valid email address");
-//     return;
-// }
-
-// // 4. Check phone format
-// const phonePattern = /^\+?[0-9]{7,15}$/;
-
-// if (!phonePattern.test(phoneNo)) {
-//     console.log("Please enter a valid phone number");
-//     return;
-// }
-
-
-
-
-//     const bookingData = {
-//         name,
-//         email,
-//         phoneNo,
-//         message
-//     }
-
-//     try {
-//         const response = await fetch("/bookings", {
-//              method: "POST",
-//              headers: {
-//                 "Content-Type": "application/json"
-//              },
-//              body: JSON.stringify(bookingData)
-//         }
-           
-//         )
-
-
-//         if (!response.ok) {
-//             throw new Error("Request failed")
-//         }
-        
-//         const data = await response.json()
-//         console.log(data.message);
-        
-//         bookingForm.reset();
-
-//     } catch (error) {
-//         console.log(error.message)
-//     }
-
-//    })
