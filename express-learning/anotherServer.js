@@ -14,11 +14,6 @@ app.use((req, res, next) => {
 //Locating the file path
 const customersFile = path.join(__dirname, "customer.txt");
 
-//The GET method
-app.get("/", (req, res) => {
-    res.send("Booking received")
-});
-
 //The POST method
 app.post("/bookings", (req, res) => {
     const bookingData = req.body;
@@ -99,13 +94,19 @@ app.post("/bookings", (req, res) => {
             booking: bookingData
         })
         }
-    
-    )
-    
-    
+    )  
+});
 
+//The GET method
+app.get("/bookings", (req, res) => {
+    fs.readFile(customersFile, "utf8", (error, data) => {
+        if (error) {
+            res.status(500).json({
+                message: "Unable to retrieve data"
+            })
+        } res.status(200).send(data)
+    })
 })
-
 
 // Run the server
 app.listen(2000, () => {
