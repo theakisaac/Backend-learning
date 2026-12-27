@@ -104,7 +104,14 @@ app.get("/bookings", (req, res) => {
             return res.status(500).json({
                 message: "Unable to retrieve data"
             })
-        } res.status(200).send(data)
+        };
+        
+        // Display bookings
+        const splitBookings = data.split("\n");
+        const filteredBookings = splitBookings.filter((booking) => booking.trim() !== "");
+        const mappedBookings = filteredBookings.map((booking) => JSON.parse(booking))
+    
+        res.status(200).json(mappedBookings)
     })
 })
 
@@ -112,3 +119,21 @@ app.get("/bookings", (req, res) => {
 app.listen(2000, () => {
     console.log("Now running...")
 })
+
+
+
+
+// fetch("/bookings", {
+//     method: "POST",
+//     headers: {
+//         "Content-Type": "application/json"
+//     },
+//     body: JSON.stringify({
+//         name: "Isaac",
+//         email: "isaac@gmail.com",
+//         phoneNo: "08012345678",
+//         message: "First booking"
+//     })
+// })
+// .then(response => response.json())
+// .then(data => console.log(data));
