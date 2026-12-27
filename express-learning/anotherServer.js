@@ -83,11 +83,14 @@ app.post("/bookings", (req, res) => {
     
     };
 //Generating random IDs
-        bookingData.id = crypto.randomUUID();
+        const bookingWithId = {
+            id: crypto.randomUUID(),
+            ...bookingData
+        }
 
     //Save our booking
     fs.appendFile(customersFile,
-        JSON.stringify(bookingData) + "\n",
+        JSON.stringify(bookingWithId) + "\n",
         (error) => {
             if (error) {
                 res.status(500).json({
@@ -128,17 +131,17 @@ app.listen(2000, () => {
 
 
 
-// fetch("/bookings", {
-//     method: "POST",
-//     headers: {
-//         "Content-Type": "application/json"
-//     },
-//     body: JSON.stringify({
-//         name: "Isaac",
-//         email: "isaac@gmail.com",
-//         phoneNo: "08012345678",
-//         message: "First booking"
-//     })
-// })
-// .then(response => response.json())
-// .then(data => console.log(data));
+fetch("/bookings", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        name: "Isaac",
+        email: "isaac@gmail.com",
+        phoneNo: "08012345678",
+        message: "First booking"
+    })
+})
+.then(response => response.json())
+.then(data => console.log(data));
