@@ -1,0 +1,12 @@
+{
+  "name": "Isaac",
+  "email": "isaac@gmail.com",
+  "phoneNo": "08012345678",
+  "message": "First booking"
+}
+{
+  "name": "Slimkay",
+  "email": "slim@gmail.com",
+  "phoneNo": "08123223992",
+  "message": "Second booking"
+}

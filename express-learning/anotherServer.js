@@ -19,7 +19,6 @@ app.get("/", (req, res) => {
     res.send("Booking received")
 });
 
-
 //The POST method
 app.post("/bookings", (req, res) => {
     const bookingData = req.body;
@@ -28,77 +27,79 @@ app.post("/bookings", (req, res) => {
     if(!bookingData || typeof bookingData !== "object" || Array.isArray(bookingData)) {
         return res.status(400).json({
             message: "Invalid booking data"
-        })
-    }
+        });
+    };
 
     // Validating that the data provided is not empty/null
     if(typeof bookingData.name !== "string" || typeof bookingData.email !== "string" || typeof bookingData.phoneNo !== "string" || typeof bookingData.message !== "string") {
         return res.status(400).json({
              message: "Provide a valid input"
-        })
-    }
+        });
+    };
 
     //Validating that no spaces in the data provided
     if(!bookingData.name.trim() || !bookingData.email.trim() || !bookingData.phoneNo.trim() || !bookingData.message.trim()) {
         return res.status(400).json({
             message: "All inputs must be filled correctly"
-        })
-    }
+        });
+    };
 
     //Validating that no unacceptable longer text
     if(bookingData.name.length > 40) {
         return res.status(400).json({
             message: "Characters cannot exceed 40"
         });
-    }
+    };
 
     if(bookingData.email.length > 30) {
         return res.status(400).json({
             message: "Characters cannot exceed 30"
         });
-    }
+    };
 
     if(bookingData.phoneNo.length > 15) {
         return res.status(400).json({
             message: "Valid phone numbers cannot exceed 15"
         });
-    }
+    };
 
     if(bookingData.message.length > 150) {
         return res.status(400).json({
             message: "Messages cannot exceed 150"
         });
-    }
-
+    };
 
     //Validating the Email address provided
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if(!emailPattern.test(bookingData.email)) {
         return res.status(400).json({
             message: "Please enter a valid email address"
-        })
-    }
+        });
+    };
 
     //Validating the right phone number provided
     const phonePattern = /^\+?[0-9]{7,15}$/;
     if(!phonePattern.test(bookingData.phoneNo)) {
         return res.status(400).json({
             message: "Please enter a valid a phone number"
-        })
-    }
+        });
+    };
 
     //Save our booking
     fs.appendFile(customersFile,
         JSON.stringify(bookingData, null, 2) + "\n",
         (error) => {
             if (error) {
-                res.status(400).json({
-                    message:"Error occured"})
-            }
-        }
-        return res.status(200).json({
-            message: "Booking created successfully"
+                res.status(500).json({
+                    message: "Error occured"
+                })
+            } 
+            return res.status(201).json({
+                message: "Booking created successfully",
+            booking: bookingData
         })
+        }
+    
     )
     
     
@@ -110,21 +111,3 @@ app.post("/bookings", (req, res) => {
 app.listen(2000, () => {
     console.log("Now running...")
 })
-
-
-
-// fs.appendFile(bookingsFile,
-//         JSON.stringify(bookingData, null, 2) + "\n",
-//         (error) => {
-//             if (error) {
-//                 res.status(500).json({
-//                     message: "Error occured"
-//                 });
-//             }
-//             return res.status(201).json({
-//         message: "Booking created successfully",
-//         booking: bookingData
-//     });
-//         }
-        
-//     );
