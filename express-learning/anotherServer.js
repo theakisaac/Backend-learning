@@ -1,6 +1,8 @@
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
+
 
 const app = express();
 
@@ -39,7 +41,7 @@ app.post("/bookings", (req, res) => {
         });
     };
 
-    //Validating that no unacceptable longer text
+    //Validating acceptable text length
     if(bookingData.name.length > 40) {
         return res.status(400).json({
             message: "Characters cannot exceed 40"
@@ -78,7 +80,10 @@ app.post("/bookings", (req, res) => {
         return res.status(400).json({
             message: "Please enter a valid a phone number"
         });
+    
     };
+//Generating random IDs
+        bookingData.id = crypto.randomUUID();
 
     //Save our booking
     fs.appendFile(customersFile,
