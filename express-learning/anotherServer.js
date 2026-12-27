@@ -1,32 +1,51 @@
 const express = require("express");
+const fs = require("fs");
+const path = require("path");
+
 const app = express();
 
+//Middleware 
 app.use(express.json());
-
 app.use((req, res, next) => {
     console.log("Request received")
     next();
 })
 
+//Locating the file path
+const customersFile = path.join(__dirname, "customer.txt");
+
+//The GET method
 app.get("/", (req, res) => {
     res.send("Booking received")
 });
 
+
+//The POST method
 app.post("/bookings", (req, res) => {
     const bookingData = req.body;
 
+    //Validating the data
+    if(!bookingData || typeof bookingData !== "object" || Array.isArray(bookingData)) {
+        return res.status(400).json({
+            message: "Invalid booking data"
+        })
+    }
+
+    // Validating that the data provided is not empty/null
     if(typeof bookingData.name !== "string" || typeof bookingData.email !== "string" || typeof bookingData.phoneNo !== "string" || typeof bookingData.message !== "string") {
         return res.status(400).json({
              message: "Provide a valid input"
         })
     }
 
+    //Validating that no spaces in the data provided
     if(!bookingData.name.trim() || !bookingData.email.trim() || !bookingData.phoneNo.trim() || !bookingData.message.trim()) {
         return res.status(400).json({
             message: "All inputs must be filled correctly"
         })
     }
 
+    //Validating that no unacceptable longer text
     if(bookingData.name.length > 40) {
         return res.status(400).json({
             message: "Characters cannot exceed 40"
@@ -51,6 +70,8 @@ app.post("/bookings", (req, res) => {
         });
     }
 
+
+    //Validating the Email address provided
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if(!emailPattern.test(bookingData.email)) {
         return res.status(400).json({
@@ -58,6 +79,7 @@ app.post("/bookings", (req, res) => {
         })
     }
 
+    //Validating the right phone number provided
     const phonePattern = /^\+?[0-9]{7,15}$/;
     if(!phonePattern.test(bookingData.phoneNo)) {
         return res.status(400).json({
@@ -65,36 +87,44 @@ app.post("/bookings", (req, res) => {
         })
     }
 
-    console.log(bookingData)
-    res.status(201).json({
-        message: "Booking created successfully",
-        booking: bookingData
-    });
+    //Save our booking
+    fs.appendFile(customersFile,
+        JSON.stringify(bookingData, null, 2) + "\n",
+        (error) => {
+            if (error) {
+                res.status(400).json({
+                    message:"Error occured"})
+            }
+        }
+        return res.status(200).json({
+            message: "Booking created successfully"
+        })
+    )
     
+    
+
 })
 
+
+// Run the server
 app.listen(2000, () => {
     console.log("Now running...")
 })
 
 
 
-
-
-
-
-// fetch("http://localhost:2000/bookings", {
-//     method: "POST",
-//     headers: {
-//         "Content-Type": "application/json"
-//     },
-//     body: JSON.stringify({
-//         name: "Isaac",
-//         email: "isaac@example.com",
-//         phoneNo: "08012345678",
-//         message: "I want to make a booking."
-//     })
-// })
-// .then(response => response.json())
-// .then(data => console.log(data))
-// .catch(error => console.log(error));
+// fs.appendFile(bookingsFile,
+//         JSON.stringify(bookingData, null, 2) + "\n",
+//         (error) => {
+//             if (error) {
+//                 res.status(500).json({
+//                     message: "Error occured"
+//                 });
+//             }
+//             return res.status(201).json({
+//         message: "Booking created successfully",
+//         booking: bookingData
+//     });
+//         }
+        
+//     );
