@@ -82,7 +82,7 @@ app.post("/bookings", (req, res) => {
 
     //Save our booking
     fs.appendFile(customersFile,
-        JSON.stringify(bookingData, null, 2) + "\n",
+        JSON.stringify(bookingData) + "\n",
         (error) => {
             if (error) {
                 res.status(500).json({
@@ -101,7 +101,7 @@ app.post("/bookings", (req, res) => {
 app.get("/bookings", (req, res) => {
     fs.readFile(customersFile, "utf8", (error, data) => {
         if (error) {
-            res.status(500).json({
+            return res.status(500).json({
                 message: "Unable to retrieve data"
             })
         } res.status(200).send(data)
