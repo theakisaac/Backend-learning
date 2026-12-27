@@ -1,3 +1,2 @@
-{"name":"Isaac","email":"isaac@gmail.com","phoneNo":"08012345678","message":"First booking","id":"a00dee2f-7d44-4a12-a42b-e4a2d15981f5"}
-{"name":"Esnart","email":"esssy@gmail.com","phoneNo":"09238384993","message":"2nd booking","id":"f039a31c-5ba8-4bd1-b9df-6a5a2aa84bee"}
-{"name":"Slimkay","email":"slim@gmail.com","phoneNo":"08102393821","message":"3rd booking","id":"6fb6ce75-eb26-44e6-99af-74f944936185"}
+{"id":"f3721199-10dd-4a75-ae0b-5e5e5aedb28c","name":"Isaac","email":"isaac@gmail.com","phoneNo":"08012345678","message":"First booking"}
+{"id":"e214468f-e7d9-4ab1-9881-a5d419f48ca8","name":"Esnart","email":"essy@gmail.com","phoneNo":"091393928303","message":"Second booking"}
