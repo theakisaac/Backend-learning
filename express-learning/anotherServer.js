@@ -27,6 +27,44 @@ app.post("/bookings", (req, res) => {
         })
     }
 
+    if(bookingData.name.length > 40) {
+        return res.status(400).json({
+            message: "Characters cannot exceed 40"
+        });
+    }
+
+    if(bookingData.email.length > 30) {
+        return res.status(400).json({
+            message: "Characters cannot exceed 30"
+        });
+    }
+
+    if(bookingData.phoneNo.length > 15) {
+        return res.status(400).json({
+            message: "Valid phone numbers cannot exceed 15"
+        });
+    }
+
+    if(bookingData.message.length > 150) {
+        return res.status(400).json({
+            message: "Messages cannot exceed 150"
+        });
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(bookingData.email)) {
+        return res.status(400).json({
+            message: "Please enter a valid email address"
+        })
+    }
+
+    const phonePattern = /^\+?[0-9]{7,15}$/;
+    if(!phonePattern.test(bookingData.phoneNo)) {
+        return res.status(400).json({
+            message: "Please enter a valid a phone number"
+        })
+    }
+
     console.log(bookingData)
     res.status(201).json({
         message: "Booking created successfully",
