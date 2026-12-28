@@ -124,8 +124,31 @@ app.get("/bookings", (req, res) => {
 })
 
 // The GET method via Booking ID
-app.get("/bookings:id", (req, res) => {
+app.get("/bookings/:id", (req, res) => {
     const bookingId = req.params.id;
+
+    fs.readFile(customersFile, "utf8", (error, data) => {
+        if (error) {
+            return res.status(500).json({
+                message: "Request failed"
+            })
+        } 
+        const bookings = data
+        .split("\n")
+        .filter((booking) => booking.trim() !== "")
+        .map((booking) => JSON.parse(booking));
+
+        const booking = bookings.find((booking) => booking.id === bookingId)
+        
+        if(!booking) {
+            return res.status(404).json({
+                message: "Booking not found"
+            }) 
+
+        }
+
+        res.status(200).json(booking)
+    })
 })
 
 
