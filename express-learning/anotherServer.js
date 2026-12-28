@@ -155,11 +155,11 @@ app.get("/bookings/:id", (req, res) => {
 app.patch("/bookings/:id", (req, res) => {
     const bookingId = req.params.id;
 
-    const updateData = req.body;
+    const updatedData = req.body;
 
     fs.readFile(customersFile, "utf8", (error, data) => {
         if (error) {
-            res.status(500).json({
+            return res.status(500).json({
                 message: "Unable to retrieve booking"
             })
         }
@@ -168,6 +168,35 @@ app.patch("/bookings/:id", (req, res) => {
         .filter((booking) => booking.trim() !== "")
         .map((booking) => JSON.parse(booking))
 
+        const bookingIndex = bookings.findIndex((booking) => 
+        booking.id === bookingId);
+        if(bookingIndex === -1) {
+            return res.status(404).json({
+                message: "Booking not found"
+            })
+        }
+
+        bookings[bookingIndex] = {
+            ...bookings[bookingIndex],
+            ...updatedData,
+            id: bookings[bookingIndex].id
+        }
+
+        const updatedBookings = bookings
+        .map((booking) => JSON.stringify(booking))
+        .join("\n") + "\n";
+
+        fs.writeFile(customersFile, updatedBookings, (error) => {
+            if (error) {
+                return res.status(500).json({
+                    message: "Unable to update bookings"
+                })
+            }
+            res.status(200).json({
+                message: "Bookings updated successfully",
+                booking: bookings[bookingIndex]
+            })
+        })
     })
 })
 
