@@ -151,6 +151,26 @@ app.get("/bookings/:id", (req, res) => {
     })
 })
 
+// Updating the part of the booking via PATCH method
+app.patch("/bookings/:id", (req, res) => {
+    const bookingId = req.params.id;
+
+    const updateData = req.body;
+
+    fs.readFile(customersFile, "utf8", (error, data) => {
+        if (error) {
+            res.status(500).json({
+                message: "Unable to retrieve booking"
+            })
+        }
+        const bookings = data
+        .split("\n")
+        .filter((booking) => booking.trim() !== "")
+        .map((booking) => JSON.parse(booking))
+
+    })
+})
+
 
 // Run the server
 app.listen(2000, () => {
