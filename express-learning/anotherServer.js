@@ -123,6 +123,12 @@ app.get("/bookings", (req, res) => {
     })
 })
 
+// The GET method via Booking ID
+app.get("/bookings:id", (req, res) => {
+    const bookingId = req.params.id;
+})
+
+
 // Run the server
 app.listen(2000, () => {
     console.log("Now running...")
@@ -130,3 +136,18 @@ app.listen(2000, () => {
 
 
 
+
+// fetch("/bookings", {
+//     method: "POST",
+//     headers: {
+//         "Content-Type": "application/json"
+//     },
+//     body: JSON.stringify({
+//         name: "Isaac",
+//         email: "isaac@gmail.com",
+//         phoneNo: "08012345678",
+//         message: "First booking"
+//     })
+// })
+// .then(response => response.json())
+// .then(data => console.log(data));
