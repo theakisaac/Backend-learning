@@ -157,6 +157,17 @@ app.patch("/bookings/:id", (req, res) => {
 
     const updatedData = req.body;
 
+    if (!updatedData || 
+        updatedData !== "object" || 
+        Array.isArray(updatedData) ||
+        Object.keys(updatedData).length === 0
+    ) {
+        res.status(400).json({
+        message: "Invalid update data"
+        })
+        }
+    }
+
     fs.readFile(customersFile, "utf8", (error, data) => {
         if (error) {
             return res.status(500).json({
