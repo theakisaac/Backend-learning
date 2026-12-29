@@ -166,7 +166,24 @@ app.patch("/bookings/:id", (req, res) => {
         message: "Invalid update data"
         })
         }
+
+        
+
+
+            const allowedFields = ["name", "email", "phoneNo", "message"]
+            const invalidFields = Object.keys(updatedData)
+            .filter((field) => 
+            !allowedFields.includes(field)
+            )
+
+            if(invalidFields.length > 0) {
+                return res.status(400).json({
+                    message: "Invalid fields provided"
+                });
+            }
+
     }
+
 
     fs.readFile(customersFile, "utf8", (error, data) => {
         if (error) {
