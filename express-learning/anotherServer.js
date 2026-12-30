@@ -157,6 +157,7 @@ app.patch("/bookings/:id", (req, res) => {
 
     const updatedData = req.body;
 
+    //Validate that the info updated are neither null nor invalid
     if (!updatedData || 
         updatedData !== "object" || 
         Array.isArray(updatedData) ||
@@ -167,9 +168,7 @@ app.patch("/bookings/:id", (req, res) => {
         })
         }
 
-        
-
-
+        //Validate that the allowed fields are updated
             const allowedFields = ["name", "email", "phoneNo", "message"]
             const invalidFields = Object.keys(updatedData)
             .filter((field) => 
@@ -182,11 +181,26 @@ app.patch("/bookings/:id", (req, res) => {
                 });
             }
 
+            //Validate that the right data types are updated
             const validTypes = Object.keys(updatedData)
             .every((field) => typeof updatedData[field] === "string");
 
-    }
+            if(!validTypes) {
+                return res.status(400).json({
+                    message: "All fields must contain texts"
+                })
+        } 
 
+    //Validate that updated fields don't contain spaces
+    const emptyFields = Object.keys(updatedData)
+    .filter((field) => updatedData[field].trim() === "");
+
+    if (emptyFields.length > 0) (
+        res.status(400).json({
+            message: "Fields cannot be empty",
+            fields: emptyFields
+        })
+    )
 
     fs.readFile(customersFile, "utf8", (error, data) => {
         if (error) {
