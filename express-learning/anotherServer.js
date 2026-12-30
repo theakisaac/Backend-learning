@@ -182,6 +182,9 @@ app.patch("/bookings/:id", (req, res) => {
                 });
             }
 
+            const validTypes = Object.keys(updatedData)
+            .every((field) => typeof updatedData[field] === "string");
+
     }
 
 
