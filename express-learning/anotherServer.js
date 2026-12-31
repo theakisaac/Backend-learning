@@ -246,10 +246,7 @@ app.patch("/bookings/:id", (req, res) => {
 })
 
 
-// Run the server
-app.listen(2000, () => {
-    console.log("Now running...")
-})
+
 
 
 
