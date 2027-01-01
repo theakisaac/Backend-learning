@@ -191,9 +191,16 @@ app.patch("/bookings/:id", (req, res) => {
                 })
         } 
 
-    //Validate that updated fields don't contain spaces
-    const emptyFields = Object.keys(updatedData)
-    .filter((field) => updatedData[field].trim() === "");
+        //Remove unnecessary spaces
+for (const field of Object.keys(updatedData)) {
+    updatedData[field] = updatedData[field].trim();
+}
+
+    //Identify empty fields
+const emptyFields = Object.keys(updatedData).filter(
+    (field) => updatedData[field] === ""
+);
+
 
     if (emptyFields.length > 0) (
         res.status(400).json({
