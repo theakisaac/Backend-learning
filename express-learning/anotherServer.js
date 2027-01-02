@@ -273,20 +273,3 @@ app.listen(2000, () => {
     console.log("Now running...")
 })
 
-
-
-
-// fetch("/bookings", {
-//     method: "POST",
-//     headers: {
-//         "Content-Type": "application/json"
-//     },
-//     body: JSON.stringify({
-//         name: "Isaac",
-//         email: "isaac@gmail.com",
-//         phoneNo: "08012345678",
-//         message: "First booking"
-//     })
-// })
-// .then(response => response.json())
-// .then(data => console.log(data));
