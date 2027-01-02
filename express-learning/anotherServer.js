@@ -209,7 +209,22 @@ const emptyFields = Object.keys(updatedData).filter(
         })
     )
 
-    fs.readFile(customersFile, "utf8", (error, data) => {
+    const maxLength = {
+        name: 50,
+        email: 30,
+        phoneNo: 15,
+        message: 150
+    }
+
+   const longInputText = Object.keys(updatedData)
+   .filter((field) => updatedData[field]
+   .length > maxLength[field])
+   
+
+   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+   
+   fs.readFile(customersFile, "utf8", (error, data) => {
         if (error) {
             return res.status(500).json({
                 message: "Unable to retrieve booking"
